@@ -497,13 +497,253 @@
         font-size: 13px;
       }
     }
+
+    /* ===== 授权激活 ===== */
+    body.a3-locked .container,
+    body.a3-locked .controls {
+      display: none !important;
+    }
+
+    .lic-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 15%, #23314d 0%, #0b1220 70%);
+    }
+
+    body.a3-locked .lic-mask {
+      display: flex;
+    }
+
+    .lic-card {
+      width: 100%;
+      max-width: 470px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 26px 26px 22px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    .lic-card h2 {
+      font-size: 1.32rem;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .lic-card .lic-sub {
+      font-size: 0.88rem;
+      color: #6b7280;
+      margin-bottom: 18px;
+    }
+
+    .lic-field {
+      margin-bottom: 14px;
+    }
+
+    .lic-field label {
+      display: block;
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    .lic-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lic-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid #d7dce4;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-family: Consolas, "Courier New", monospace;
+      letter-spacing: 0.6px;
+      color: #111827;
+      background: #fbfcfe;
+    }
+
+    .lic-row input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      background: #fff;
+    }
+
+    .lic-row input[readonly] {
+      background: #f3f5f9;
+      color: #64748b;
+      font-size: 0.76rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* 电脑码只是售后核对用，弱化显示 */
+    .lic-field.lic-iid {
+      margin-top: 18px;
+      margin-bottom: 0;
+      padding-top: 14px;
+      border-top: 1px dashed #e2e8f0;
+    }
+
+    .lic-field.lic-iid label {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .lic-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid #d7dce4;
+      background: #fff;
+      font-size: 0.9rem;
+      color: #111827;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .lic-btn:hover:not(:disabled) {
+      border-color: #b9c3d0;
+      background: #f8fafc;
+    }
+
+    .lic-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .lic-btn.primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #2563eb;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .lic-btn.primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    }
+
+    .lic-btn.block {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .lic-msg {
+      min-height: 20px;
+      font-size: 0.84rem;
+      color: #6b7280;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .lic-msg.err {
+      color: #b42318;
+    }
+
+    .lic-msg.ok {
+      color: #0f7b3f;
+    }
+
+    .lic-tip {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.75;
+    }
+
+    .lic-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: fit-content;
+      margin: 14px auto 0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      font-size: 0.8rem;
+      color: #334155;
+    }
+
+    body:not(.a3-locked) .lic-bar {
+      display: flex;
+    }
+
+    .lic-bar .lic-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+    }
+
+    .lic-bar .lic-dot.off {
+      background: #ef4444;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+    }
+
+    .lic-bar button {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #d5dbe5;
+      background: #fff;
+      color: #334155;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .lic-bar button:hover {
+      border-color: #b9c3d0;
+      background: #f8fafc;
+    }
+
+    .lic-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 34px;
+      transform: translateX(-50%);
+      max-width: 86vw;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.92);
+      color: #fff;
+      font-size: 0.85rem;
+      z-index: 3200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .lic-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-6px);
+    }
   </style>
 </head>
-<body>
+<body class="a3-locked">
   <div class="container">
     <div class="header">
       <h1>📄 A3试卷拆分为A4工具</h1>
       <p>智能裁剪，轻松转换，专业打印</p>
+      <div class="lic-bar" id="licBar">
+        <span class="lic-dot" id="licDot"></span>
+        <span id="licText">已授权</span>
+        <button type="button" id="licBarCopy">复制电脑码</button>
+        <button type="button" id="licBarChange">更换激活码</button>
+      </div>
     </div>
 
     <div class="main-content">
@@ -567,6 +807,40 @@
       🚀 导出裁切线PDF
     </button>
   </div>
+  </div>
+
+  <div class="lic-mask" id="licMask">
+    <div class="lic-card">
+      <h2>🔒 输入激活码使用</h2>
+      <div class="lic-sub">A3试卷拆分为A4工具 · 一码一机，激活时自动绑定本机</div>
+
+      <div class="lic-field">
+        <label>激活码</label>
+        <div class="lic-row">
+          <input id="licCode" placeholder="请输入 15 位激活码" maxlength="24" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+
+      <button type="button" class="lic-btn primary block" id="licActivate">立即激活</button>
+      <div class="lic-msg" id="licMsg"></div>
+
+      <div class="lic-field lic-iid">
+        <label>本机电脑码（激活时自动绑定，无需提前发给卖家）</label>
+        <div class="lic-row">
+          <input id="licIid" readonly>
+          <button type="button" class="lic-btn" id="licCopyIid">复制</button>
+        </div>
+      </div>
+
+      <div class="lic-tip">
+        1. 填上卖家给的激活码，点「立即激活」；<br>
+        2. 激活时会自动读取本机电脑码并绑定，一码一机，不用另外发送；<br>
+        3. 换电脑、重装系统或清空浏览器数据后电脑码会变，若提示「已绑定其他设备」，联系卖家解绑即可，剩余时长不损失。
+      </div>
+    </div>
+  </div>
+
+  <div class="lic-toast" id="licToast"></div>
 
   <script src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js?t=YUJCCh"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js?t=YUJCCh"></script>
@@ -1497,6 +1771,353 @@
         exportBtn.disabled = false;
       }
     });
+  </script>
+
+  <script>
+  /* ===================== 授权（激活码 + 电脑码） ===================== */
+  (function () {
+    const API = 'https://1306881373-cbqwveoqb5.ap-guangzhou.tencentscf.com/functions/v1/license';
+    const K_LIC = 'a3a4_lic_v1';
+    const K_IID = 'a3a4_iid_v1';
+    const CHECK_EVERY = 15 * 60 * 1000;   // 每 15 分钟核验一次
+    const OFF_GRACE = 5 * 60 * 1000;      // 断网时 5 分钟内不重复打扰
+
+    const boxMask = document.getElementById('licMask');
+    const iidBox = document.getElementById('licIid');
+    const codeBox = document.getElementById('licCode');
+    const btnAct = document.getElementById('licActivate');
+    const elMsg = document.getElementById('licMsg');
+    const elText = document.getElementById('licText');
+    const elDot = document.getElementById('licDot');
+    const elToast = document.getElementById('licToast');
+
+    let lic = null;
+    let myIid = '';
+    let busy = false;
+    let toastTimer = null;
+
+    /* ---------- 本机存储 ---------- */
+    function load() {
+      try { lic = JSON.parse(localStorage.getItem(K_LIC) || 'null'); } catch (e) { lic = null; }
+      if (!lic || typeof lic !== 'object' || !lic.code || !lic.iid) lic = null;
+    }
+    function save() {
+      try {
+        if (lic) localStorage.setItem(K_LIC, JSON.stringify(lic));
+        else localStorage.removeItem(K_LIC);
+      } catch (e) {}
+    }
+
+    /* ---------- 电脑码：本机固定指纹 ---------- */
+    function hashHex(str) {
+      function fnv(seed) {
+        let h = seed >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+        }
+        return h >>> 0;
+      }
+      return [0x811c9dc5, 0x9e3779b1, 0x85ebca6b, 0xc2b2ae35].map(function (seed) {
+        let n = fnv(seed);
+        n ^= n >>> 16; n = Math.imul(n, 0x7feb352d) >>> 0;
+        n ^= n >>> 15; n = Math.imul(n, 0x846ca68b) >>> 0;
+        n ^= n >>> 16;
+        return (n >>> 0).toString(16).padStart(8, '0');
+      }).join('');
+    }
+
+    function deviceId() {
+      let saved = '';
+      try { saved = localStorage.getItem(K_IID) || ''; } catch (e) {}
+      if (/^[0-9a-f]{32}$/.test(saved)) return saved;
+
+      const raw = [
+        (navigator.userAgent || '').replace(/\s+/g, ' '),
+        navigator.platform || '',
+        navigator.language || '',
+        screen.width + 'x' + screen.height,
+        screen.colorDepth || 0,
+        new Date().getTimezoneOffset(),
+        navigator.hardwareConcurrency || 0,
+        navigator.deviceMemory || 0,
+        navigator.maxTouchPoints || 0
+      ].join('|');
+
+      const id = hashHex(raw);
+      try { localStorage.setItem(K_IID, id); } catch (e) {}
+      return id;
+    }
+
+    function pretty(id) {
+      return String(id || '').replace(/(.{4})/g, '$1-').replace(/-$/, '');
+    }
+
+    /* ---------- 小工具 ---------- */
+    function setMsg(text, type) {
+      elMsg.textContent = text || '';
+      elMsg.className = 'lic-msg' + (type ? ' ' + type : '');
+    }
+
+    function showToast(text) {
+      if (!elToast) return;
+      elToast.textContent = text;
+      elToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 3600);
+    }
+
+    function fmtDate(ts) {
+      if (!ts) return '—';
+      const d = new Date(ts);
+      const p = function (n) { return String(n).padStart(2, '0'); };
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+        ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    }
+
+    function copyText(text) {
+      return new Promise(function (resolve, reject) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(resolve, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            resolve();
+          } catch (e) { reject(e); }
+        }
+      });
+    }
+
+    /* ---------- 与服务端通信 ---------- */
+    function parseResp(text) {
+      const raw = String(text == null ? '' : text).trim();
+      let f = raw.split('\t').map(function (s) { return s.trim(); });
+      if (f.length < 3) f = raw.split(/\s+/);
+      const status = (f[0] || '').toUpperCase();
+      const msgText = f.length > 1 ? f[f.length - 1] : raw;
+      let token = '';
+      let secs = null;
+      for (let i = 1; i < f.length - 1; i++) {
+        const v = f[i];
+        if (/^T\d+\.[0-9]+\.[0-9a-fA-F]{8,}$/.test(v)) { token = v; continue; }
+        if (/^\d{1,12}$/.test(v) && secs === null) secs = Number(v);
+      }
+      return { status: status, token: token, secs: secs, msg: msgText || raw };
+    }
+
+    function call(path, body) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+      return fetch(API + '/' + path, {
+        method: 'POST',
+        headers: { 'content-type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(body),
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.text().then(function (text) {
+          if (!text) throw new Error('服务器无响应（HTTP ' + res.status + '）');
+          return parseResp(text);
+        });
+      }).finally(function () { if (timer) clearTimeout(timer); });
+    }
+
+    /* ---------- 界面状态 ---------- */
+    function updateBar(extra) {
+      let t = '已授权';
+      if (lic && lic.permanent) t += ' · 永久有效';
+      else if (lic && lic.exp) t += ' · 到期 ' + fmtDate(lic.exp);
+      if (extra) t += ' · ' + extra;
+      elText.textContent = t;
+      if (elDot) elDot.className = 'lic-dot';
+    }
+
+    function enter() {
+      document.body.classList.remove('a3-locked');
+      if (lic) {
+        iidBox.value = pretty(lic.iid);
+        codeBox.value = lic.code;
+      }
+      setMsg('');
+      updateBar();
+    }
+
+    function lockUp(message) {
+      document.body.classList.add('a3-locked');
+      if (elDot) elDot.className = 'lic-dot off';
+      elText.textContent = '未授权';
+      iidBox.value = pretty(myIid || deviceId());
+      if (message) setMsg(message, 'err');
+    }
+
+    /* ---------- 激活 ---------- */
+    function activate() {
+      if (busy) return;
+      const code = (codeBox.value || '').trim().toUpperCase().replace(/\s+/g, '');
+      if (!code) return setMsg('请先输入激活码', 'err');
+      if (!myIid) myIid = deviceId();
+
+      busy = true;
+      btnAct.disabled = true;
+      setMsg('正在激活，请稍候…');
+
+      call('activate', { code: code, iid: myIid }).then(function (r) {
+        if (r.status !== 'OK') {
+          setMsg(r.msg || '激活失败，请核对激活码', 'err');
+          return;
+        }
+        const permanent = (r.secs === null || r.secs === 0) && /永久/.test(r.msg || '');
+        const exp = permanent ? 0 : Date.now() + Math.max(0, r.secs || 0) * 1000;
+
+        if (!permanent && exp <= Date.now()) {
+          setMsg('该激活码已到期，请联系卖家', 'err');
+          return;
+        }
+
+        lic = { code: code, iid: myIid, token: r.token || '', exp: exp, permanent: permanent, savedAt: Date.now(), lastCheck: Date.now() };
+        save();
+        enter();
+        showToast('激活成功，可以正常使用了');
+      }).catch(function (e) {
+        setMsg('连不上授权服务器：' + (e && e.message ? e.message : '网络异常') + '，请检查网络后重试', 'err');
+      }).finally(function () {
+        busy = false;
+        btnAct.disabled = false;
+      });
+    }
+
+    /* ---------- 核验 ---------- */
+    function verify(opts) {
+      opts = opts || {};
+      if (!lic) return Promise.resolve(false);
+      const startedFromLock = document.body.classList.contains('a3-locked');
+
+      return call('heartbeat', { code: lic.code, iid: lic.iid, token: lic.token || '' }).then(function (r) {
+        if (r.status === 'OK') {
+          lic.lastCheck = Date.now();
+          if (typeof r.secs === 'number' && r.secs > 0) {
+            lic.permanent = false;
+            lic.exp = Date.now() + r.secs * 1000;
+          } else if (/永久/.test(r.msg || '')) {
+            lic.permanent = true;
+            lic.exp = 0;
+          }
+          save();
+          if (document.body.classList.contains('a3-locked')) enter(); else updateBar();
+          return true;
+        }
+        lic = null;
+        save();
+        lockUp(r.msg || '授权校验未通过，请重新激活');
+        return false;
+      }).catch(function (e) {
+        const left = lic && (lic.permanent || (lic.exp && lic.exp > Date.now()));
+        if (opts.force && !left) {
+          lockUp('连不上授权服务器，且本机授权已到期，请联网后重新激活');
+          return false;
+        }
+        if (left) {
+          if (!startedFromLock) updateBar('离线校验');
+          return true;
+        }
+        lockUp('连不上授权服务器（' + (e && e.message ? e.message : '网络异常') + '），请联网后重试');
+        return false;
+      });
+    }
+
+    /* ---------- 导出前校验 ---------- */
+    const GUARDED = ['exportPDF', 'exportA4MaskPDF'];
+    document.addEventListener('click', function (ev) {
+      const target = ev.target;
+      const btn = target && target.closest ? target.closest('button') : null;
+      if (!btn || GUARDED.indexOf(btn.id) < 0) return;
+
+      const now = Date.now();
+      const usable = lic && (lic.permanent || (lic.exp && lic.exp > now));
+      if (!usable) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!lic) lockUp('请先激活后再导出');
+        else { lockUp('本机授权已到期，请续期后使用'); verify({ force: true }); }
+        return;
+      }
+
+      // 本机记录还在有效期内：照常导出，顺便在后台悄悄核验一次
+      if (!lic.lastCheck || now - lic.lastCheck > 5 * 60 * 1000) verify();
+    }, true);
+
+    /* ---------- 事件绑定 ---------- */
+    btnAct.addEventListener('click', activate);
+    codeBox.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); activate(); }
+    });
+
+    document.getElementById('licCopyIid').addEventListener('click', function () {
+      const id = (lic && lic.iid) || myIid || deviceId();
+      copyText(id).then(function () {
+        setMsg('电脑码已复制（售后核对用，激活时无需提前发送）', 'ok');
+        showToast('电脑码已复制');
+      }, function () {
+        setMsg('复制失败，请手动选中电脑码复制', 'err');
+      });
+    });
+
+    document.getElementById('licBarCopy').addEventListener('click', function () {
+      const id = (lic && lic.iid) || myIid || deviceId();
+      copyText(id).then(function () { showToast('电脑码已复制'); },
+        function () { showToast('复制失败，请手动复制'); });
+    });
+
+    document.getElementById('licBarChange').addEventListener('click', function () {
+      if (!confirm('清除本机激活记录？\n清除后需要用激活码重新激活，剩余时长不会丢失。')) return;
+      lic = null;
+      save();
+      codeBox.value = '';
+      lockUp('');
+      setMsg('请输入新的激活码');
+      codeBox.focus();
+    });
+
+    /* ---------- 启动 ---------- */
+    (function init() {
+      load();
+      myIid = (lic && lic.iid) || deviceId();
+      iidBox.value = pretty(myIid);
+
+      if (lic) codeBox.value = lic.code;
+
+      if (lic && (lic.permanent || (lic.exp && lic.exp > Date.now()))) {
+        enter();
+        verify();
+      } else if (lic) {
+        lockUp('本机授权已到期，请输入新的激活码');
+        verify();
+      } else {
+        lockUp('');
+        setMsg('填上卖家给的激活码，点「立即激活」即可');
+      }
+
+      setInterval(function () {
+        if (!document.hidden && lic) verify();
+      }, CHECK_EVERY);
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden || !lic) return;
+        if (!lic.permanent && lic.exp && lic.exp <= Date.now()) verify();
+        else if (Date.now() - (lic.lastCheck || 0) > OFF_GRACE) verify();
+      });
+
+      window.addEventListener('online', function () { if (lic) verify(); });
+    })();
+  })();
   </script>
 </body>
 </html> 
